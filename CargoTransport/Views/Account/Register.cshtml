@@ -1,0 +1,167 @@
+﻿@model CargoTransport.Models.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Регистрация";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h4>@ViewData["Title"]</h4>
+            </div>
+            <div class="card-body">
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        @TempData["ErrorMessage"].ToString()
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-warning">
+                        <strong>Пожалуйста, исправьте ошибки в форме:</strong>
+                    </div>
+                }
+
+                <form asp-action="Register" method="post" id="registerForm">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="Username" class="control-label"></label>
+                                <input asp-for="Username" class="form-control"
+                                       placeholder="Введите имя пользователя"
+                                       maxlength="50"
+                                       pattern="[A-Za-z0-9_]+"
+                                       title="Только латинские буквы, цифры и знак подчеркивания" />
+                                <span asp-validation-for="Username" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="Email" class="control-label"></label>
+                                <input asp-for="Email" class="form-control"
+                                       placeholder="example@mail.ru"
+                                       maxlength="100"
+                                       type="email"
+                                       required />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                                <small class="form-text text-muted">Email должен содержать символ @@</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="Password" class="control-label"></label>
+                                <input asp-for="Password" class="form-control"
+                                       type="password"
+                                       maxlength="100" />
+                                <span asp-validation-for="Password" class="text-danger"></span>
+                                <small class="form-text text-muted">Минимум 6 символов, заглавные, строчные буквы и цифры</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="ConfirmPassword" class="control-label"></label>
+                                <input asp-for="ConfirmPassword" class="form-control" type="password" />
+                                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="FirstName" class="control-label"></label>
+                                <input asp-for="FirstName" class="form-control"
+                                       placeholder="Иван"
+                                       maxlength="50"
+                                       pattern="[А-Яа-яЁё\s-]+"
+                                       title="Только русские буквы, пробелы и дефис" />
+                                <span asp-validation-for="FirstName" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label asp-for="LastName" class="control-label"></label>
+                                <input asp-for="LastName" class="form-control"
+                                       placeholder="Иванов"
+                                       maxlength="50"
+                                       pattern="[А-Яа-яЁё\s-]+"
+                                       title="Только русские буквы, пробелы и дефис" />
+                                <span asp-validation-for="LastName" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="PhoneNumber" class="control-label"></label>
+                        <input asp-for="PhoneNumber" class="form-control"
+                               placeholder="+7(999)999-99-99"
+                               maxlength="20"
+                               pattern="\+7\(\d{3}\)\d{3}-\d{2}-\d{2}"
+                               title="Формат: +7(999)999-99-99" />
+                        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mt-4">
+                        <button type="submit" class="btn btn-success btn-lg w-100" id="submitBtn">
+                            <i class="bi bi-person-plus"></i> Зарегистрироваться
+                        </button>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <a asp-action="Login" class="text-decoration-none">Уже есть аккаунт? Войти</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // Защита от множественных отправок формы
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            var submitBtn = document.getElementById('submitBtn');
+            if (submitBtn.disabled) {
+                e.preventDefault();
+                return false;
+            }
+
+            // Блокируем кнопку после отправки
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Отправка...';
+
+            // Дополнительная проверка email на клиенте
+            var email = document.getElementById('Email').value;
+            if (email && !email.includes('@@')) {
+                alert('Email должен содержать символ @@');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="bi bi-person-plus"></i> Зарегистрироваться';
+                e.preventDefault();
+                return false;
+            }
+
+            return true;
+        });
+
+        // Защита от XSS - экранирование ввода
+        document.querySelectorAll('input[type="text"], input[type="email"]').forEach(input => {
+            input.addEventListener('input', function() {
+                // Заменяем опасные символы
+                this.value = this.value.replace(/[<>]/g, '');
+            });
+        });
+    </script>
+}
