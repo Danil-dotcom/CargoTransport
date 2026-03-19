@@ -1,0 +1,305 @@
+﻿@model CargoTransport.Models.Vehicle
+
+@{
+    ViewData["Title"] = "Добавление транспортного средства";
+}
+
+<div class="container">
+    <h1 class="mb-4">@ViewData["Title"]</h1>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            <h5 class="alert-heading">⚠️ Обнаружены ошибки:</h5>
+            <ul class="mb-0">
+                @foreach (var modelState in ViewData.ModelState.Values)
+                {
+                    foreach (var error in modelState.Errors)
+                    {
+                        <li>@error.ErrorMessage</li>
+                    }
+                }
+            </ul>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Добавление нового ТС</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post" id="vehicleForm">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="LicensePlate" class="control-label fw-bold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-upc-scan"></i></span>
+                                <input asp-for="LicensePlate" class="form-control"
+                                       placeholder="А123ВВ777"
+                                       maxlength="10"
+                                       id="LicensePlate" />
+                            </div>
+                            <span asp-validation-for="LicensePlate" class="text-danger"></span>
+                            <small class="form-text text-muted">
+                                Формат: буква, 3 цифры, 2 буквы, 2-3 цифры (А123ВВ777)
+                            </small>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Brand" class="control-label fw-bold"></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-tag"></i></span>
+                                        <input asp-for="Brand" class="form-control"
+                                               placeholder="Volvo"
+                                               maxlength="50"
+                                               id="Brand" />
+                                    </div>
+                                    <span asp-validation-for="Brand" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Model" class="control-label fw-bold"></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-tag"></i></span>
+                                        <input asp-for="Model" class="form-control"
+                                               placeholder="FH 12"
+                                               maxlength="50"
+                                               id="Model" />
+                                    </div>
+                                    <span asp-validation-for="Model" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Capacity" class="control-label fw-bold"></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-box"></i></span>
+                                        <input asp-for="Capacity" class="form-control"
+                                               type="number" step="0.1" min="0.1" max="100"
+                                               placeholder="20.5"
+                                               id="Capacity" />
+                                        <span class="input-group-text">тонн</span>
+                                    </div>
+                                    <span asp-validation-for="Capacity" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="VehicleType" class="control-label fw-bold"></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-truck"></i></span>
+                                        <select asp-for="VehicleType" class="form-control" id="VehicleType">
+                                            <option value="">-- Выберите тип ТС --</option>
+                                            <option value="Тягач">Тягач</option>
+                                            <option value="Самосвал">Самосвал</option>
+                                            <option value="Фура">Фура</option>
+                                            <option value="Рефрижератор">Рефрижератор</option>
+                                            <option value="Цементовоз">Цементовоз</option>
+                                            <option value="Автовоз">Автовоз</option>
+                                            <option value="Зерновоз">Зерновоз</option>
+                                            <option value="Бензовоз">Бензовоз</option>
+                                        </select>
+                                    </div>
+                                    <span asp-validation-for="VehicleType" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="YearManufacture" class="control-label fw-bold"></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-calendar"></i></span>
+                                        <input asp-for="YearManufacture" class="form-control"
+                                               type="number" min="1980" max="@DateTime.Now.Year"
+                                               placeholder="@DateTime.Now.Year"
+                                               id="YearManufacture" />
+                                    </div>
+                                    <span asp-validation-for="YearManufacture" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Status" class="control-label fw-bold"></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-flag"></i></span>
+                                        <select asp-for="Status" class="form-control" id="Status">
+                                            <option value="">-- Выберите статус --</option>
+                                            <option value="Свободен">Свободен</option>
+                                            <option value="В рейсе">В рейсе</option>
+                                            <option value="Ремонт">Ремонт</option>
+                                            <option value="Списан">Списан</option>
+                                            <option value="Резерв">Резерв</option>
+                                        </select>
+                                    </div>
+                                    <span asp-validation-for="Status" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="LastMaintenance" class="control-label fw-bold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-tools"></i></span>
+                                <input asp-for="LastMaintenance" class="form-control"
+                                       type="date"
+                                       max="@DateTime.Now.ToString("yyyy-MM-dd")"
+                                       id="LastMaintenance" />
+                            </div>
+                            <span asp-validation-for="LastMaintenance" class="text-danger"></span>
+                            <small class="form-text text-muted">
+                                Дата последнего технического обслуживания
+                            </small>
+                        </div>
+
+                        <div class="form-group border-top pt-3">
+                            <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                                <i class="bi bi-save"></i> Создать транспортное средство
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary btn-lg">
+                                <i class="bi bi-arrow-left"></i> Назад к списку
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-info-circle"></i> Правила заполнения</h5>
+                </div>
+                <div class="card-body">
+                    <h6>Госномер:</h6>
+                    <p class="small">Формат: А123ВВ777 или 1234АВ77</p>
+
+                    <h6>Марка и модель:</h6>
+                    <p class="small">Только буквы, цифры, пробелы и дефис</p>
+
+                    <h6>Грузоподъемность:</h6>
+                    <p class="small">От 0.1 до 100 тонн</p>
+
+                    <h6>Год выпуска:</h6>
+                    <p class="small">От 1980 до @DateTime.Now.Year</p>
+
+                    <h6>Дата ТО:</h6>
+                    <p class="small">Не может быть в будущем</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // Дополнительная клиентская валидация
+        (function() {
+            'use strict';
+
+            const form = document.getElementById('vehicleForm');
+            const submitBtn = document.getElementById('submitBtn');
+
+            // Валидация госномера на лету
+            const licensePlateInput = document.getElementById('LicensePlate');
+            if (licensePlateInput) {
+                licensePlateInput.addEventListener('input', function(e) {
+                    let value = e.target.value.toUpperCase();
+                    e.target.value = value;
+
+                    // Простая проверка формата для подсказки пользователю
+                    const platePattern = /^[АВЕКМНОРСТУХABEKMHOPCTYX]\d{3}[АВЕКМНОРСТУХABEKMHOPCTYX]{2}\d{2,3}$|^\d{4}[АВЕКМНОРСТУХABEKMHOPCTYX]{2}\d{2,3}$/i;
+
+                    if (value.length > 0 && !platePattern.test(value)) {
+                        licensePlateInput.classList.add('is-invalid');
+                        licensePlateInput.classList.remove('is-valid');
+                    } else if (value.length > 0) {
+                        licensePlateInput.classList.remove('is-invalid');
+                        licensePlateInput.classList.add('is-valid');
+                    } else {
+                        licensePlateInput.classList.remove('is-invalid', 'is-valid');
+                    }
+                });
+            }
+
+            // Валидация года выпуска
+            const yearInput = document.getElementById('YearManufacture');
+            if (yearInput) {
+                yearInput.addEventListener('input', function(e) {
+                    const year = parseInt(e.target.value);
+                    const currentYear = new Date().getFullYear();
+
+                    if (year && (year < 1980 || year > currentYear)) {
+                        yearInput.classList.add('is-invalid');
+                        yearInput.classList.remove('is-valid');
+                    } else if (year) {
+                        yearInput.classList.remove('is-invalid');
+                        yearInput.classList.add('is-valid');
+                    } else {
+                        yearInput.classList.remove('is-invalid', 'is-valid');
+                    }
+                });
+            }
+
+            // Валидация даты ТО (не может быть в будущем)
+            const maintenanceInput = document.getElementById('LastMaintenance');
+            if (maintenanceInput) {
+                maintenanceInput.addEventListener('change', function(e) {
+                    const selectedDate = new Date(e.target.value);
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+
+                    if (selectedDate > today) {
+                        maintenanceInput.classList.add('is-invalid');
+                        maintenanceInput.classList.remove('is-valid');
+
+                        // Показываем сообщение об ошибке
+                        let errorSpan = maintenanceInput.closest('.form-group').querySelector('.text-danger');
+                        if (errorSpan) {
+                            errorSpan.textContent = 'Дата ТО не может быть в будущем';
+                        }
+                    } else {
+                        maintenanceInput.classList.remove('is-invalid');
+                        maintenanceInput.classList.add('is-valid');
+                    }
+                });
+            }
+
+            // Защита от множественной отправки формы
+            form.addEventListener('submit', function(e) {
+                if (submitBtn.disabled) {
+                    e.preventDefault();
+                    return false;
+                }
+
+                // Проверяем валидность формы
+                if (!form.checkValidity()) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    form.classList.add('was-validated');
+                    return false;
+                }
+
+                // Блокируем кнопку
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Сохранение...';
+
+                return true;
+            });
+        })();
+    </script>
+}

@@ -1,0 +1,184 @@
+﻿@model CargoTransport.Models.Order
+
+@{
+    ViewData["Title"] = "Редактирование заказа";
+}
+
+<div class="container">
+    <h1 class="mb-4">@ViewData["Title"]</h1>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            <h5>Пожалуйста, исправьте следующие ошибки:</h5>
+            <ul>
+                @foreach (var modelState in ViewData.ModelState.Values)
+                {
+                    foreach (var error in modelState.Errors)
+                    {
+                        <li>@error.ErrorMessage</li>
+                    }
+                }
+            </ul>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-8">
+            <form asp-action="Edit" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="OrderId" />
+                <input type="hidden" asp-for="UserId" />
+                <input type="hidden" asp-for="OrderDate" />
+
+                <div class="card mb-3">
+                    <div class="card-header bg-primary text-white">
+                        <h5>Основная информация</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="OrderNumber" class="control-label"></label>
+                                    <input asp-for="OrderNumber" class="form-control" />
+                                    <span asp-validation-for="OrderNumber" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="ClientId" class="control-label"></label>
+                                    <select asp-for="ClientId" class="form-control" asp-items="ViewBag.ClientId">
+                                        <option value="">-- Выберите клиента --</option>
+                                    </select>
+                                    <span asp-validation-for="ClientId" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="DriverId" class="control-label"></label>
+                                    <select asp-for="DriverId" class="form-control" asp-items="ViewBag.DriverId">
+                                        <option value="">-- Не назначен --</option>
+                                    </select>
+                                    <span asp-validation-for="DriverId" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="VehicleId" class="control-label"></label>
+                                    <select asp-for="VehicleId" class="form-control" asp-items="ViewBag.VehicleId">
+                                        <option value="">-- Не назначено --</option>
+                                    </select>
+                                    <span asp-validation-for="VehicleId" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="CargoDescription" class="control-label"></label>
+                            <textarea asp-for="CargoDescription" class="form-control" rows="3"></textarea>
+                            <span asp-validation-for="CargoDescription" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <label asp-for="CargoWeight" class="control-label"></label>
+                                    <input asp-for="CargoWeight" class="form-control" type="number" step="0.1" />
+                                    <span asp-validation-for="CargoWeight" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Status" class="control-label"></label>
+                                    <select asp-for="Status" class="form-control" asp-items="ViewBag.StatusList"></select>
+                                    <span asp-validation-for="Status" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group mb-3">
+                                    <label asp-for="TotalCost" class="control-label"></label>
+                                    <input asp-for="TotalCost" class="form-control" type="number" step="100" />
+                                    <span asp-validation-for="TotalCost" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-header bg-info text-white">
+                        <h5>Адреса</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group mb-3">
+                            <label asp-for="PickupAddress" class="control-label"></label>
+                            <input asp-for="PickupAddress" class="form-control" />
+                            <span asp-validation-for="PickupAddress" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="DeliveryAddress" class="control-label"></label>
+                            <input asp-for="DeliveryAddress" class="form-control" />
+                            <span asp-validation-for="DeliveryAddress" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-header bg-warning">
+                        <h5>Даты</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="RequiredDeliveryDate" class="control-label"></label>
+                                    <input asp-for="RequiredDeliveryDate" class="form-control" type="date" />
+                                    <span asp-validation-for="RequiredDeliveryDate" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="ActualDeliveryDate" class="control-label"></label>
+                                    <input asp-for="ActualDeliveryDate" class="form-control" type="date" />
+                                    <span asp-validation-for="ActualDeliveryDate" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-header bg-secondary text-white">
+                        <h5>Дополнительно</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group mb-3">
+                            <label asp-for="Notes" class="control-label"></label>
+                            <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+                            <span asp-validation-for="Notes" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group mb-3">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="bi bi-save"></i> Сохранить
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary btn-lg">
+                        <i class="bi bi-arrow-left"></i> Назад
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

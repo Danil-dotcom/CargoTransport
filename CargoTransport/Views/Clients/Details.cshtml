@@ -1,0 +1,40 @@
+﻿@model CargoTransport.Models.Client
+
+@{
+    ViewData["Title"] = "Информация о клиенте";
+}
+
+<div class="container">
+    <h1 class="mb-4">@ViewData["Title"]</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CompanyName)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.CompanyName)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.ContactPerson)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.ContactPerson)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Phone)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Phone)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Email)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Email)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Address)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Address)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.INN)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.INN)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.RegistrationDate)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.RegistrationDate)</dd>
+            </dl>
+        </div>
+        <div class="card-footer">
+            <a asp-action="Edit" asp-route-id="@Model?.ClientId" class="btn btn-warning">Редактировать</a>
+            <a asp-action="Index" class="btn btn-secondary">Назад к списку</a>
+        </div>
+    </div>
+</div>

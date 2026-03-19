@@ -15,7 +15,7 @@ namespace CargoTransport.Data
         public DbSet<Vehicle> Vehicles { get; set; }
         public DbSet<Driver> Drivers { get; set; }
         public DbSet<Order> Orders { get; set; }
-        public DbSet<CargoTransport.Models.Route> Routes { get; set; } // Полное имя с пространством
+        public DbSet<CargoTransport.Models.Route> Routes { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -38,36 +38,75 @@ namespace CargoTransport.Data
                 .HasIndex(o => o.OrderNumber)
                 .IsUnique();
 
-            // Настройка связей
+            // Настройка связей для Order - все НЕ обязательные для валидации
             modelBuilder.Entity<Order>()
                 .HasOne(o => o.Client)
                 .WithMany(c => c.Orders)
                 .HasForeignKey(o => o.ClientId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.Restrict)
+                .IsRequired(false);  // Добавлено
 
             modelBuilder.Entity<Order>()
                 .HasOne(o => o.Driver)
                 .WithMany(d => d.Orders)
                 .HasForeignKey(o => o.DriverId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.Restrict)
+                .IsRequired(false);  // Добавлено
 
             modelBuilder.Entity<Order>()
                 .HasOne(o => o.Vehicle)
                 .WithMany(v => v.Orders)
                 .HasForeignKey(o => o.VehicleId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.Restrict)
+                .IsRequired(false);  // Добавлено
 
             modelBuilder.Entity<Order>()
                 .HasOne(o => o.User)
                 .WithMany(u => u.Orders)
                 .HasForeignKey(o => o.UserId)
-                .OnDelete(DeleteBehavior.Restrict);
+                .OnDelete(DeleteBehavior.Restrict)
+                .IsRequired(false);  // Добавлено
 
+            modelBuilder.Entity<Order>()
+                .HasMany(o => o.Routes)
+                .WithOne(r => r.Order)
+                .HasForeignKey(r => r.OrderId)
+                .IsRequired(false);  // Добавлено
+
+            // Настройка связи Driver - Vehicle
             modelBuilder.Entity<Driver>()
                 .HasOne(d => d.Vehicle)
                 .WithMany(v => v.Drivers)
                 .HasForeignKey(d => d.VehicleId)
-                .OnDelete(DeleteBehavior.SetNull);
+                .OnDelete(DeleteBehavior.SetNull)
+                .IsRequired(false);  // Добавлено
+
+            // Настройка для Client
+            modelBuilder.Entity<Client>()
+                .HasMany(c => c.Orders)
+                .WithOne(o => o.Client)
+                .HasForeignKey(o => o.ClientId)
+                .IsRequired(false);
+
+            // Настройка для Vehicle
+            modelBuilder.Entity<Vehicle>()
+                .HasMany(v => v.Drivers)
+                .WithOne(d => d.Vehicle)
+                .HasForeignKey(d => d.VehicleId)
+                .IsRequired(false);
+
+            modelBuilder.Entity<Vehicle>()
+                .HasMany(v => v.Orders)
+                .WithOne(o => o.Vehicle)
+                .HasForeignKey(o => o.VehicleId)
+                .IsRequired(false);
+
+            // Настройка для Driver
+            modelBuilder.Entity<Driver>()
+                .HasMany(d => d.Orders)
+                .WithOne(o => o.Driver)
+                .HasForeignKey(o => o.DriverId)
+                .IsRequired(false);
         }
     }
 }

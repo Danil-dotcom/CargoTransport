@@ -1,0 +1,155 @@
+﻿@model CargoTransport.Models.Client
+
+@{
+    ViewData["Title"] = "Добавление клиента";
+}
+
+<div class="container">
+    <h1 class="mb-4">@ViewData["Title"]</h1>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            <h5 class="alert-heading">⚠️ Обнаружены ошибки:</h5>
+            <ul class="mb-0">
+                @foreach (var modelState in ViewData.ModelState.Values)
+                {
+                    foreach (var error in modelState.Errors)
+                    {
+                        <li>@error.ErrorMessage</li>
+                    }
+                }
+            </ul>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Добавление нового клиента</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post" id="clientForm">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="CompanyName" class="control-label fw-bold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-building"></i></span>
+                                <input asp-for="CompanyName" class="form-control"
+                                       placeholder="ООО Ромашка"
+                                       maxlength="100" />
+                            </div>
+                            <span asp-validation-for="CompanyName" class="text-danger"></span>
+                            <small class="form-text text-muted">Буквы, цифры, пробелы и знаки . , -</small>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="ContactPerson" class="control-label fw-bold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                <input asp-for="ContactPerson" class="form-control"
+                                       placeholder="Иванов Иван Иванович"
+                                       maxlength="100" />
+                            </div>
+                            <span asp-validation-for="ContactPerson" class="text-danger"></span>
+                            <small class="form-text text-muted">Только буквы, пробелы и дефис</small>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Phone" class="control-label fw-bold"></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                                        <input asp-for="Phone" class="form-control"
+                                               placeholder="+7(999)999-99-99"
+                                               maxlength="20" />
+                                    </div>
+                                    <span asp-validation-for="Phone" class="text-danger"></span>
+                                    <small class="form-text text-muted">Формат: +7(999)999-99-99 или 89999999999</small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group mb-3">
+                                    <label asp-for="Email" class="control-label fw-bold"></label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                        <input asp-for="Email" class="form-control"
+                                               placeholder="info@company.ru"
+                                               maxlength="100"
+                                               type="email" />
+                                    </div>
+                                    <span asp-validation-for="Email" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Address" class="control-label fw-bold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                                <input asp-for="Address" class="form-control"
+                                       placeholder="г. Москва, ул. Ленина, д. 1"
+                                       maxlength="200" />
+                            </div>
+                            <span asp-validation-for="Address" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="INN" class="control-label fw-bold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-upc-scan"></i></span>
+                                <input asp-for="INN" class="form-control"
+                                       placeholder="7701123456"
+                                       maxlength="12" />
+                            </div>
+                            <span asp-validation-for="INN" class="text-danger"></span>
+                            <small class="form-text text-muted">10 или 12 цифр</small>
+                        </div>
+
+                        <div class="form-group border-top pt-3">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-save"></i> Создать клиента
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary btn-lg">
+                                <i class="bi bi-arrow-left"></i> Назад к списку
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-info-circle"></i> Правила заполнения</h5>
+                </div>
+                <div class="card-body">
+                    <h6>Компания:</h6>
+                    <p class="small">Буквы, цифры, пробелы и знаки . , -</p>
+
+                    <h6>Контактное лицо:</h6>
+                    <p class="small">Только буквы, пробелы и дефис</p>
+
+                    <h6>Телефон:</h6>
+                    <p class="small">+7(999)999-99-99 или 89999999999</p>
+
+                    <h6>Email:</h6>
+                    <p class="small">Формат: имя@домен.ру</p>
+
+                    <h6>ИНН:</h6>
+                    <p class="small">10 или 12 цифр</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -106,8 +106,9 @@ namespace CargoTransport.Controllers
         public IActionResult Create()
         {
             ViewData["ClientId"] = new SelectList(_context.Clients, "ClientId", "CompanyName");
-            ViewData["DriverId"] = new SelectList(_context.Drivers.Where(d => d.Status == "Active"), "DriverId", "FullName");
-            ViewData["VehicleId"] = new SelectList(_context.Vehicles.Where(v => v.Status == "Available"), "VehicleId", "FullInfo");
+            ViewData["DriverId"] = new SelectList(_context.Drivers, "DriverId", "FullName");
+            ViewData["VehicleId"] = new SelectList(_context.Vehicles, "VehicleId", "FullInfo");
+            ViewData["StatusList"] = new SelectList(new[] { "Новый", "В пути", "Доставлен", "Отменён" });
             return View();
         }
 
@@ -117,19 +118,80 @@ namespace CargoTransport.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create([Bind("OrderNumber,ClientId,DriverId,VehicleId,CargoDescription,CargoWeight,PickupAddress,DeliveryAddress,RequiredDeliveryDate,Status,TotalCost,Notes")] Order order)
         {
-            if (ModelState.IsValid)
+            try
             {
-                order.OrderDate = DateTime.Now;
-                order.UserId = int.Parse(_userManager.GetUserId(User));
+                // Проверка модели
+                if (!ModelState.IsValid)
+                {
+                    var errors = ModelState.Values.SelectMany(v => v.Errors);
+                    foreach (var error in errors)
+                    {
+                        ModelState.AddModelError("", error.ErrorMessage);
+                    }
 
+                    ViewData["ClientId"] = new SelectList(_context.Clients, "ClientId", "CompanyName", order.ClientId);
+                    ViewData["DriverId"] = new SelectList(_context.Drivers, "DriverId", "FullName", order.DriverId);
+                    ViewData["VehicleId"] = new SelectList(_context.Vehicles, "VehicleId", "FullInfo", order.VehicleId);
+                    ViewData["StatusList"] = new SelectList(new[] { "Новый", "В пути", "Доставлен", "Отменён" }, order.Status);
+                    return View(order);
+                }
+
+                // Установка даты заказа и пользователя
+                order.OrderDate = DateTime.Now;
+                var userId = _userManager.GetUserId(User);
+                if (userId != null)
+                {
+                    order.UserId = int.Parse(userId);
+                }
+                else
+                {
+                    ModelState.AddModelError("", "Не удалось определить пользователя");
+                    return View(order);
+                }
+
+                // Сохранение заказа
                 _context.Add(order);
                 await _context.SaveChangesAsync();
+
+                // Обновление статусов
+                if (order.DriverId != null)
+                {
+                    var driver = await _context.Drivers.FindAsync(order.DriverId);
+                    if (driver != null)
+                    {
+                        driver.Status = "В рейсе";
+                        await _context.SaveChangesAsync();
+                    }
+                }
+
+                if (order.VehicleId != null)
+                {
+                    var vehicle = await _context.Vehicles.FindAsync(order.VehicleId);
+                    if (vehicle != null)
+                    {
+                        vehicle.Status = "В рейсе";
+                        await _context.SaveChangesAsync();
+                    }
+                }
+
+                TempData["SuccessMessage"] = "Заказ успешно создан";
                 return RedirectToAction(nameof(Index));
             }
+            catch (DbUpdateException dbEx)
+            {
+                var innerException = dbEx.InnerException?.Message ?? dbEx.Message;
+                ModelState.AddModelError("", $"Ошибка базы данных: {innerException}");
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Ошибка: {ex.Message}");
+            }
 
+            // Если дошли до сюда - ошибка
             ViewData["ClientId"] = new SelectList(_context.Clients, "ClientId", "CompanyName", order.ClientId);
-            ViewData["DriverId"] = new SelectList(_context.Drivers.Where(d => d.Status == "Active"), "DriverId", "FullName", order.DriverId);
-            ViewData["VehicleId"] = new SelectList(_context.Vehicles.Where(v => v.Status == "Available"), "VehicleId", "FullInfo", order.VehicleId);
+            ViewData["DriverId"] = new SelectList(_context.Drivers, "DriverId", "FullName", order.DriverId);
+            ViewData["VehicleId"] = new SelectList(_context.Vehicles, "VehicleId", "FullInfo", order.VehicleId);
+            ViewData["StatusList"] = new SelectList(new[] { "Новый", "В пути", "Доставлен", "Отменён" }, order.Status);
             return View(order);
         }
 
@@ -149,8 +211,9 @@ namespace CargoTransport.Controllers
             }
 
             ViewData["ClientId"] = new SelectList(_context.Clients, "ClientId", "CompanyName", order.ClientId);
-            ViewData["DriverId"] = new SelectList(_context.Drivers.Where(d => d.Status == "Active"), "DriverId", "FullName", order.DriverId);
-            ViewData["VehicleId"] = new SelectList(_context.Vehicles.Where(v => v.Status == "Available"), "VehicleId", "FullInfo", order.VehicleId);
+            ViewData["DriverId"] = new SelectList(_context.Drivers, "DriverId", "FullName", order.DriverId);
+            ViewData["VehicleId"] = new SelectList(_context.Vehicles, "VehicleId", "FullInfo", order.VehicleId);
+            ViewData["StatusList"] = new SelectList(new[] { "Новый", "В пути", "Доставлен", "Отменён" }, order.Status);
             return View(order);
         }
 
@@ -171,6 +234,7 @@ namespace CargoTransport.Controllers
                 {
                     _context.Update(order);
                     await _context.SaveChangesAsync();
+                    TempData["SuccessMessage"] = "Заказ успешно обновлён";
                 }
                 catch (DbUpdateConcurrencyException)
                 {
@@ -187,8 +251,9 @@ namespace CargoTransport.Controllers
             }
 
             ViewData["ClientId"] = new SelectList(_context.Clients, "ClientId", "CompanyName", order.ClientId);
-            ViewData["DriverId"] = new SelectList(_context.Drivers.Where(d => d.Status == "Active"), "DriverId", "FullName", order.DriverId);
-            ViewData["VehicleId"] = new SelectList(_context.Vehicles.Where(v => v.Status == "Available"), "VehicleId", "FullInfo", order.VehicleId);
+            ViewData["DriverId"] = new SelectList(_context.Drivers, "DriverId", "FullName", order.DriverId);
+            ViewData["VehicleId"] = new SelectList(_context.Vehicles, "VehicleId", "FullInfo", order.VehicleId);
+            ViewData["StatusList"] = new SelectList(new[] { "Новый", "В пути", "Доставлен", "Отменён" }, order.Status);
             return View(order);
         }
 
@@ -223,8 +288,12 @@ namespace CargoTransport.Controllers
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var order = await _context.Orders.FindAsync(id);
-            _context.Orders.Remove(order);
-            await _context.SaveChangesAsync();
+            if (order != null)
+            {
+                _context.Orders.Remove(order);
+                await _context.SaveChangesAsync();
+                TempData["SuccessMessage"] = "Заказ успешно удалён";
+            }
             return RedirectToAction(nameof(Index));
         }
 

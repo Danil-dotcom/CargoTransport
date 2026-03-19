@@ -1,0 +1,71 @@
+﻿@model CargoTransport.Models.User
+
+@{
+    ViewData["Title"] = "Редактирование пользователя";
+}
+
+<div class="container">
+    <h1 class="mb-4">@ViewData["Title"]</h1>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Информация о пользователе</h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4">Имя пользователя:</dt>
+                        <dd class="col-sm-8">@Model.UserName</dd>
+
+                        <dt class="col-sm-4">Email:</dt>
+                        <dd class="col-sm-8">@Model.Email</dd>
+
+                        <dt class="col-sm-4">Имя:</dt>
+                        <dd class="col-sm-8">@Model.FirstName @Model.LastName</dd>
+
+                        <dt class="col-sm-4">Телефон:</dt>
+                        <dd class="col-sm-8">@Model.PhoneNumber</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Назначение ролей</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit" method="post">
+                        <input type="hidden" name="id" value="@Model.Id" />
+
+                        @foreach (var role in ViewBag.AllRoles)
+                        {
+                            <div class="form-check mb-2">
+                                <input type="checkbox"
+                                       name="selectedRoles"
+                                       value="@role.Name"
+                                       class="form-check-input"
+                                       id="role_@role.Id"
+                                       @(ViewBag.UserRoles.Contains(role.Name) ? "checked" : "") />
+                                <label class="form-check-label" for="role_@role.Id">
+                                    @role.Name
+                                    @if (role.Name == "Admin")
+                                    {
+                                        <span class="badge bg-danger">Администратор</span>
+                                    }
+                                </label>
+                            </div>
+                        }
+
+                        <div class="form-group mt-3">
+                            <input type="submit" value="Сохранить" class="btn btn-primary" />
+                            <a asp-action="Index" class="btn btn-secondary">Назад</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

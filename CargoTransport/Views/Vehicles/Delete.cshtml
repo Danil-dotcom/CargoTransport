@@ -1,0 +1,58 @@
+﻿@model CargoTransport.Models.Vehicle
+
+@{
+    ViewData["Title"] = "Удаление ТС";
+}
+
+<div class="container">
+    <h1 class="mb-4 text-danger">@ViewData["Title"]</h1>
+
+    <div class="alert alert-warning">
+        <h3>Вы уверены, что хотите удалить это транспортное средство?</h3>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.LicensePlate)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.LicensePlate)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Brand)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Brand)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Model)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Model)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Capacity)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Capacity) т</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.VehicleType)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.VehicleType)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.YearManufacture)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.YearManufacture)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Status)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Status)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.LastMaintenance)</dt>
+                <dd class="col-sm-9">
+                    @if (Model.LastMaintenance.HasValue)
+                    {
+                        @Model.LastMaintenance.Value.ToShortDateString()
+                    }
+                    else
+                    {
+                        <span>Не указано</span>
+                    }
+                </dd>
+            </dl>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="VehicleId" />
+                <input type="submit" value="Удалить" class="btn btn-danger" />
+                <a asp-action="Index" class="btn btn-secondary">Назад к списку</a>
+            </form>
+        </div>
+    </div>
+</div>

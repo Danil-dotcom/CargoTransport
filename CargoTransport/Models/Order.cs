@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json.Serialization;
 
 namespace CargoTransport.Models
 {
@@ -10,6 +11,7 @@ namespace CargoTransport.Models
 
         [Required(ErrorMessage = "Номер заказа обязателен")]
         [StringLength(20, MinimumLength = 5, ErrorMessage = "Номер заказа должен содержать от 5 до 20 символов")]
+        [RegularExpression(@"^[A-Z0-9\-]+$", ErrorMessage = "Номер заказа может содержать только заглавные латинские буквы, цифры и дефис")]
         [Display(Name = "Номер заказа")]
         public string OrderNumber { get; set; }
 
@@ -24,7 +26,7 @@ namespace CargoTransport.Models
         public int? VehicleId { get; set; }
 
         [Required(ErrorMessage = "Описание груза обязательно")]
-        [StringLength(500, ErrorMessage = "Описание не может быть длиннее 500 символов")]
+        [StringLength(500, MinimumLength = 5, ErrorMessage = "Описание должно содержать от 5 до 500 символов")]
         [Display(Name = "Описание груза")]
         public string CargoDescription { get; set; }
 
@@ -34,12 +36,12 @@ namespace CargoTransport.Models
         public decimal CargoWeight { get; set; }
 
         [Required(ErrorMessage = "Адрес загрузки обязателен")]
-        [StringLength(200, ErrorMessage = "Адрес не может быть длиннее 200 символов")]
+        [StringLength(200, MinimumLength = 5, ErrorMessage = "Адрес должен содержать от 5 до 200 символов")]
         [Display(Name = "Адрес загрузки")]
         public string PickupAddress { get; set; }
 
         [Required(ErrorMessage = "Адрес доставки обязателен")]
-        [StringLength(200, ErrorMessage = "Адрес не может быть длиннее 200 символов")]
+        [StringLength(200, MinimumLength = 5, ErrorMessage = "Адрес должен содержать от 5 до 200 символов")]
         [Display(Name = "Адрес доставки")]
         public string DeliveryAddress { get; set; }
 
@@ -50,6 +52,7 @@ namespace CargoTransport.Models
         [Required(ErrorMessage = "Требуемая дата доставки обязательна")]
         [DataType(DataType.Date)]
         [Display(Name = "Требуемая дата доставки")]
+        [FutureDate(ErrorMessage = "Дата доставки должна быть не раньше сегодняшнего дня")]
         public DateTime RequiredDeliveryDate { get; set; }
 
         [Display(Name = "Фактическая дата доставки")]
@@ -57,7 +60,6 @@ namespace CargoTransport.Models
         public DateTime? ActualDeliveryDate { get; set; }
 
         [Required(ErrorMessage = "Статус обязателен")]
-        [StringLength(20, ErrorMessage = "Статус не может быть длиннее 20 символов")]
         [Display(Name = "Статус")]
         public string Status { get; set; }
 
@@ -72,22 +74,39 @@ namespace CargoTransport.Models
 
         [StringLength(500, ErrorMessage = "Примечания не могут быть длиннее 500 символов")]
         [Display(Name = "Примечания")]
-        public string Notes { get; set; }
+        public string? Notes { get; set; }
 
-        // Навигационные свойства - ИСПРАВЛЕНО: Clients -> Client
+        // Навигационные свойства
         [ForeignKey("ClientId")]
-        public virtual Client Client { get; set; }  // Было Clients, стало Client
+        [JsonIgnore]
+        public virtual Client? Client { get; set; }
 
         [ForeignKey("DriverId")]
-        public virtual Driver Driver { get; set; }
+        [JsonIgnore]
+        public virtual Driver? Driver { get; set; }
 
         [ForeignKey("VehicleId")]
-        public virtual Vehicle Vehicle { get; set; }
+        [JsonIgnore]
+        public virtual Vehicle? Vehicle { get; set; }
 
         [ForeignKey("UserId")]
-        public virtual User User { get; set; }
+        [JsonIgnore]
+        public virtual User? User { get; set; }
 
-        // ИСПРАВЛЕНО: добавляем полное имя для Route, чтобы избежать конфликта
-        public virtual ICollection<CargoTransport.Models.Route> Routes { get; set; }
+        [JsonIgnore]
+        public virtual ICollection<Route>? Routes { get; set; }
+    }
+}
+
+// Кастомный атрибут для проверки будущей даты
+public class FutureDateAttribute : ValidationAttribute
+{
+    public override bool IsValid(object value)
+    {
+        if (value == null)
+            return true;
+
+        DateTime date = (DateTime)value;
+        return date.Date >= DateTime.Now.Date;
     }
 }

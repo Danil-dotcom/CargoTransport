@@ -1,0 +1,133 @@
+﻿@model CargoTransport.Models.Order
+
+@{
+    ViewData["Title"] = "Удаление заказа";
+}
+
+<div class="container">
+    <h1 class="mb-4 text-danger">@ViewData["Title"]</h1>
+
+    <div class="alert alert-warning">
+        <h3>Вы уверены, что хотите удалить этот заказ?</h3>
+        <p class="mb-0">Это действие невозможно отменить.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header bg-danger text-white">
+            <h5>Заказ № @Model.OrderNumber</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="border-bottom pb-2">Основная информация</h5>
+                    <dl class="row">
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.OrderId):</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.OrderId)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.OrderNumber):</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.OrderNumber)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.OrderDate):</dt>
+                        <dd class="col-sm-8">@Model.OrderDate.ToShortDateString()</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Status):</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.Status == "Новый")
+                            {
+                                <span class="badge bg-primary">Новый</span>
+                            }
+                            else if (Model.Status == "В пути")
+                            {
+                                <span class="badge bg-warning">В пути</span>
+                            }
+                            else if (Model.Status == "Доставлен")
+                            {
+                                <span class="badge bg-success">Доставлен</span>
+                            }
+                            else if (Model.Status == "Отменён")
+                            {
+                                <span class="badge bg-danger">Отменён</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">@Model.Status</span>
+                            }
+                        </dd>
+                    </dl>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="border-bottom pb-2">Клиент и исполнители</h5>
+                    <dl class="row">
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Client):</dt>
+                        <dd class="col-sm-8">@(Model.Client?.CompanyName ?? "Не указан")</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Driver):</dt>
+                        <dd class="col-sm-8">@(Model.Driver?.FullName ?? "Не назначен")</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Vehicle):</dt>
+                        <dd class="col-sm-8">@(Model.Vehicle?.FullInfo ?? "Не назначено")</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.User):</dt>
+                        <dd class="col-sm-8">@(Model.User?.FullName ?? "Неизвестно")</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-12">
+                    <h5 class="border-bottom pb-2">Информация о грузе</h5>
+                    <dl class="row">
+                        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.CargoDescription):</dt>
+                        <dd class="col-sm-10">@Html.DisplayFor(model => model.CargoDescription)</dd>
+
+                        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.CargoWeight):</dt>
+                        <dd class="col-sm-10">@Html.DisplayFor(model => model.CargoWeight) тонн</dd>
+
+                        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.TotalCost):</dt>
+                        <dd class="col-sm-10">@Html.DisplayFor(model => model.TotalCost) ₽</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="border-bottom pb-2">Адрес загрузки</h5>
+                    <p>@Html.DisplayFor(model => model.PickupAddress)</p>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="border-bottom pb-2">Адрес доставки</h5>
+                    <p>@Html.DisplayFor(model => model.DeliveryAddress)</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="border-bottom pb-2">Даты</h5>
+                    <dl class="row">
+                        <dt class="col-sm-4">Требуемая дата:</dt>
+                        <dd class="col-sm-8">@Model.RequiredDeliveryDate.ToShortDateString()</dd>
+
+                        <dt class="col-sm-4">Фактическая дата:</dt>
+                        <dd class="col-sm-8">
+                            @(Model.ActualDeliveryDate?.ToShortDateString() ?? "Не доставлен")
+                        </dd>
+                    </dl>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="border-bottom pb-2">Примечания</h5>
+                    <p>@(string.IsNullOrEmpty(Model.Notes) ? "Нет примечаний" : Model.Notes)</p>
+                </div>
+            </div>
+
+            <form asp-action="Delete" method="post">
+                <input type="hidden" asp-for="OrderId" />
+                <button type="submit" class="btn btn-danger btn-lg">
+                    <i class="bi bi-trash"></i> Удалить
+                </button>
+                <a asp-action="Index" class="btn btn-secondary btn-lg">
+                    <i class="bi bi-arrow-left"></i> Назад к списку
+                </a>
+            </form>
+        </div>
+    </div>
+</div>

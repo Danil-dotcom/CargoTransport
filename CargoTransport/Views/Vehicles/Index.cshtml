@@ -1,0 +1,93 @@
+﻿@model IEnumerable<CargoTransport.Models.Vehicle>
+
+@{
+    ViewData["Title"] = "Транспортные средства";
+}
+
+<div class="container">
+    <h1 class="mb-4">@ViewData["Title"]</h1>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <p>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Добавить новое ТС
+        </a>
+    </p>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.LicensePlate)</th>
+                    <th>@Html.DisplayNameFor(model => model.Brand)</th>
+                    <th>@Html.DisplayNameFor(model => model.Model)</th>
+                    <th>@Html.DisplayNameFor(model => model.Capacity)</th>
+                    <th>@Html.DisplayNameFor(model => model.VehicleType)</th>
+                    <th>@Html.DisplayNameFor(model => model.YearManufacture)</th>
+                    <th>@Html.DisplayNameFor(model => model.Status)</th>
+                    <th>@Html.DisplayNameFor(model => model.LastMaintenance)</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.LicensePlate)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Brand)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Model)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Capacity) т</td>
+                        <td>@Html.DisplayFor(modelItem => item.VehicleType)</td>
+                        <td>@Html.DisplayFor(modelItem => item.YearManufacture)</td>
+                        <td>
+                            @if (item.Status == "Available" || item.Status == "Свободен")
+                            {
+                                <span class="badge bg-success">Свободен</span>
+                            }
+                            else if (item.Status == "On Route" || item.Status == "В рейсе")
+                            {
+                                <span class="badge bg-primary">В рейсе</span>
+                            }
+                            else if (item.Status == "Maintenance" || item.Status == "Ремонт")
+                            {
+                                <span class="badge bg-warning">Ремонт</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">@item.Status</span>
+                            }
+                        </td>
+                        <td>
+                            @if (item.LastMaintenance.HasValue)
+                            {
+                                @item.LastMaintenance.Value.ToShortDateString()
+                            }
+                            else
+                            {
+                                <span class="text-muted">Не указано</span>
+                            }
+                        </td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.VehicleId" class="btn btn-sm btn-warning">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a asp-action="Details" asp-route-id="@item.VehicleId" class="btn btn-sm btn-info">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.VehicleId" class="btn btn-sm btn-danger">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

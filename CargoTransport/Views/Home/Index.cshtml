@@ -1,8 +1,185 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Главная";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container mt-4">
+    <!-- Hero секция с заголовком -->
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-4 text-primary">
+                <i class="bi bi-truck"></i> CargoTransport
+            </h1>
+            <p class="lead">Профессиональные грузоперевозки сыпучих материалов</p>
+            <hr class="my-4" />
+        </div>
+    </div>
+
+    <!-- Основные материалы -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Перевозим материалы</h2>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <img src="~/images/sand.jpg" class="card-img-top" alt="Песок" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title">Песок</h5>
+                    <p class="card-text">Карьерный, речной, мытый песок для строительных работ. Доставка от 1 тонны.</p>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check-circle-fill text-success"></i> Карьерный песок</li>
+                        <li><i class="bi bi-check-circle-fill text-success"></i> Речной песок</li>
+                        <li><i class="bi bi-check-circle-fill text-success"></i> Сеяный песок</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <img src="~/images/gravel.jpg" class="card-img-top" alt="Щебень" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title">Щебень</h5>
+                    <p class="card-text">Гранитный, известняковый, гравийный щебень различных фракций.</p>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check-circle-fill text-success"></i> Фракция 5-20 мм</li>
+                        <li><i class="bi bi-check-circle-fill text-success"></i> Фракция 20-40 мм</li>
+                        <li><i class="bi bi-check-circle-fill text-success"></i> Фракция 40-70 мм</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <img src="~/images/cement.jpg" class="card-img-top" alt="Цемент" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <h5 class="card-title">Цемент</h5>
+                    <p class="card-text">Цемент М400, М500 навалом и в мешках. Доставка цементовозами.</p>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check-circle-fill text-success"></i> М400 навалом</li>
+                        <li><i class="bi bi-check-circle-fill text-success"></i> М500 в мешках</li>
+                        <li><i class="bi bi-check-circle-fill text-success"></i> Белый цемент</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Наш автопарк -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Наш автопарк</h2>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card bg-light">
+                <div class="row g-0">
+                    <div class="col-md-5">
+                        <img src="~/images/dump-truck.jpg" class="img-fluid rounded-start h-100" alt="Самосвалы" style="object-fit: cover;">
+                    </div>
+                    <div class="col-md-7">
+                        <div class="card-body">
+                            <h5 class="card-title">Самосвалы</h5>
+                            <p class="card-text">Грузоподъемность от 10 до 30 тонн. Доставка по городу и области.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="bi bi-truck-front-fill text-primary"></i> КамАЗы</li>
+                                <li><i class="bi bi-truck-front-fill text-primary"></i> Volvo</li>
+                                <li><i class="bi bi-truck-front-fill text-primary"></i> Scania</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card bg-light">
+                <div class="row g-0">
+                    <div class="col-md-5">
+                        <img src="~/images/excavator.jpg" class="img-fluid rounded-start h-100" alt="Спецтехника" style="object-fit: cover;">
+                    </div>
+                    <div class="col-md-7">
+                        <div class="card-body">
+                            <h5 class="card-title">Спецтехника</h5>
+                            <p class="card-text">Погрузка и разгрузка материалов в любых условиях.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="bi bi-gear-wide-connected text-primary"></i> Экскаваторы</li>
+                                <li><i class="bi bi-gear-wide-connected text-primary"></i> Погрузчики</li>
+                                <li><i class="bi bi-gear-wide-connected text-primary"></i> Бульдозеры</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Преимущества -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Почему выбирают нас</h2>
+        </div>
+
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card text-center h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-clock-history display-4 text-primary"></i>
+                    <h5>Быстрая доставка</h5>
+                    <p class="text-muted">Точно в срок</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card text-center h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-truck display-4 text-primary"></i>
+                    <h5>Свой автопарк</h5>
+                    <p class="text-muted">15 единиц техники</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card text-center h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-coin display-4 text-primary"></i>
+                    <h5>Низкие цены</h5>
+                    <p class="text-muted">От 500 руб/тонна</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6 mb-3">
+            <div class="card text-center h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <i class="bi bi-shield-check display-4 text-primary"></i>
+                    <h5>Надёжность</h5>
+                    <p class="text-muted">Работаем с 2010 года</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Кнопка для заказа (доступна всем) -->
+    <div class="row">
+        <div class="col-12 text-center">
+            @if (User.Identity.IsAuthenticated)
+            {
+                <a asp-controller="Orders" asp-action="Index" class="btn btn-primary btn-lg">
+                    <i class="bi bi-truck"></i> Перейти к заказам
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" class="btn btn-success btn-lg me-2">
+                    <i class="bi bi-box-arrow-in-right"></i> Войти для заказа
+                </a>
+                <a asp-controller="Account" asp-action="Register" class="btn btn-outline-primary btn-lg">
+                    <i class="bi bi-person-plus"></i> Зарегистрироваться
+                </a>
+            }
+        </div>
+    </div>
 </div>
